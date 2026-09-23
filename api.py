@@ -1,6 +1,11 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
+
+load_dotenv()
+DB_NAME = os.getenv("DB_NAME", "events.db")
 
 app = FastAPI()
 
@@ -18,7 +23,7 @@ def powitanie():
 
 @app.get("/api/events")
 def get_events():
-    conn = sqlite3.connect("events.db")
+    conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
     cursor.execute("SELECT id, title, date, venue FROM events")
